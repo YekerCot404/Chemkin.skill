@@ -119,8 +119,8 @@ CRECK `SYNGAS_21_62` → 21 物种/62 反应 → 合成气 1200 K，`τ_ign = 9.
 
 ```bash
 # 通用做法：放到 agent 读取的 skills 路径下
-cp -r chemkin-2026-runner ~/.claude/skills/          # Claude Code 风格
-# 豆包 / 其他支持本地 skill 的客户端：放进其 skills 目录
+cp -r chemkin-2026-runner ~/.claude/skills/          # Claude Code
+#  其他支持本地 skill 的客户端：放进其 skills 目录
 ```
 
 之后直接说人话：「用 Chemkin 算这个机理的点火延迟」「帮我看看 Chemkin 装哪了」「这个机理预处理报 product array full 怎么修」，
