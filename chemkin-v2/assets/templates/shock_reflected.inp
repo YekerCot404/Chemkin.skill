@@ -1,0 +1,21 @@
+! 反射激波管（CKReactorReflectedShock）—— 2026 R1 实测跑通
+!
+! 实测记录（h2_gas.asc，空气，VSMACH 2.5，T1=300 K，P1A=1 atm）:
+!   入射激波后   7.167 atm / 634.0 K / 0.003974 g/cc / 2.564e4 cm/s
+!   反射激波后  30.598 atm / 1003 K  / 0.010724 g/cc / 3.611e4 cm/s
+!   反射激波速度 3.611e4 cm/s，EXITCODE=0
+!
+! 注意:
+!   * 反射段用 VSMACH 指定反射激波马赫数；VRS / VSRMACH 实测不可用
+!     （VRS → SHOCK SPEED OR MACH NOT SPECIFIED；VSRMACH → ILLEGAL KEYWORD）
+!   * 不要再给 T3：实测同时给 T1/P1A 和 T3 会报
+!     CONDITIONS BEFORE INCIDENT SHOCK AND BEHIND REFLECTED SHOCK GIVEN
+!
+RSHK
+VSMACH 2.5
+T1 300.0
+P1A 1.0
+REAC O2 0.21
+REAC N2 0.79
+TIME 1.0E-3
+END

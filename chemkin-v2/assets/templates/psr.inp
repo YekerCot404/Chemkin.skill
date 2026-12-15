@@ -1,0 +1,17 @@
+! 全混流反应器 PSR（CKReactorGenericPSR）—— 2026 R1 实测零错误模板
+! 用法: ck_run.py --reactor psr --template 本文件 --asc m_gas.asc --reac "H2=0.3,O2=0.15,N2=0.55" --set TINLET=1000 --set TAU=0.01
+! 实测关键点（报错会一条条点名，按顺序补齐即可）:
+!   缺 TINLET -> "T INLET MUST BE SPECIFIED FOR ENRG PROBLEMS"
+!   缺 TEMP   -> "NO (INITIAL) REACTOR TEMPERATURE IS SPECIFIED OR ESTIMATED"
+!   缺 VOL    -> "(INITIAL) VOLUME MUST BE SPECIFIED"
+!   缺 TAU    -> "NO RESIDENCE TIME OR FLOW RATE SPECIFIED"（只是警告）
+PRES 1.0            ! atm
+VOL 1.0             ! 反应器体积 cm3
+TINLET 1000.0       ! 进口温度 K
+TAU 0.01            ! 停留时间 s（也可用 MASSFLOW 给流量）
+ADIABATIC           ! 绝热；等温求解改成 ISOTHERMAL
+TEMP 1000.0         ! 初值/估计温度 K
+REAC H2 0.3
+REAC O2 0.15
+REAC N2 0.55
+END

@@ -1,0 +1,28 @@
+! 入射激波管（CKReactorIncidentShock）—— 2026 R1 实测跑通
+!
+! 实测记录（9 物种 H2 机理，h2_gas.asc）:
+!   VSHK 1.5E5 cm/s + 空气 + T1=300 K + P1A=1 atm
+!     → 波后 21.96 atm / 1283 K / 0.00602 g/cc / 2.92e4 cm/s，Mach 4.31
+!   VSMACH 6.0 + H2 0.3/O2 0.15/N2 0.55
+!     → 波后 2156 K，1.0e-5 s 点火到 3426 K，EXITCODE=0
+!
+! 关键字语义（从 shockdll.dll 关键字表 + 实测确认）:
+!   ISHK    入射激波、不做边界层修正
+!   ISKB    入射激波、做边界层修正（额外要 DIAM 与 VISC）
+!   RSHK    反射激波（见 shock_reflected.inp）
+!   VSHK    给定激波速度 cm/s      VSMACH  给定激波马赫数（二者择一）
+!   T1/T2/T3   波前 / 波后 / 反射后温度 K
+!   P1A/P2A/P3A 对应压力，单位 atm（**不是 P1**，P1 会 ILLEGAL）
+!   RHO1/RHO2/RHO3 对应密度 g/cc（可与 P 二选一：T1 加 P1A 或 RHO1）
+!   TIME    结束时间 s（写成 ENDTIME 会报 FINAL TIME NOT SPECIFIED）
+!   INIT 不要写：实测报 Error processing keyword INIT
+!
+ISHK
+VSMACH 6.0
+T1 300.0
+P1A 1.0
+REAC H2 0.3
+REAC O2 0.15
+REAC N2 0.55
+TIME 1.0E-3
+END

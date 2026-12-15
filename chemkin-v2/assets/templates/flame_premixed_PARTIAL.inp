@@ -1,0 +1,44 @@
+! 自由传播层流火焰（CKReactorFreelyPropagatingFlame / PREMIX）—— **半成品：尚不能出数**
+!
+! 已确认的前提（缺一不可）:
+!   1) 必须给输运链接文件: ck_prep.py --transport-fit --trans <输运库>，ck_run.py --tran 指过去。
+!      否则 "the required gas transport linkfile name is blank" + "ERROR in PRSIZE memory allocation routine"。
+!   2) PREMIX 方言与 AURORA 完全不同，关键字表已从 premixdll.dll 里取到：
+!      REAC GRID END CNTN FREE BURN MIX MULT LEWIS YGRAD_DIFF UTRN COMP FLUX ENRG TGIV
+!      WDIF CDIF UINL FLRT DOFIXT NOFT NOTDIF TDIF NOMSFX MSFX NOFLXB FLXB TRCE NOREGRID
+!      JJRG NPTS TFIX NADP NTOT NJAC SSMAXITER IRET TJAC ISTP TRMAXITER MAXTIME NDPR
+!      TPRO TPROF TFIXT XEND XSTR TUNBURNT
+!
+! 已实测到的"缺项清单"（照抄报错原话）:
+!   ERROR...either TPRO or TPROF is required
+!   ERROR...MASS FLOW RATE OR VELOCITY MUST BE SPECIFIED     → 给 UINL 或 FLRT
+!   ERROR...REACTOR TEMPERATURE(s) NOT SPECIFIED            → 用 TEMP（2 个值 = 温度剖面）
+!   ERROR...FAILED TO INITIALIZE THE GRID
+!   ERROR..."XEND" NOT SPECIFIED / XEND value must be greater than XSTR=
+!   ERROR..."TFIX" NOT GIVEN FOR A FREE FLAME
+!   ERROR...NO USABLE MESH LOCATION FOR TFIXT
+!   ERROR...TFIXT, temperature must be positive             → TFIXT 是温度值，不是位置
+!   ERROR...TUNBURNT is required for TPROF
+!
+! 已知语义:
+!   TEMP  后面 2 个数 = 起始/终止温度（会插值成剖面）；写 4 个数（值 位置 值 位置）会报
+!         "Error in CKXNUM ... 2 values expected"，即**只吃 2 个值**
+!   TFIX  与 TFIXT 是两件事：TFIX 指"哪个网格点固定温度"，TFIXT 是"固定温度的值"
+!   两者同时给会触发 WARNING superceding previous fixed temperature，且仍报
+!   "Error setting the fixed temperature gridpoint..." → 说明网格点编号/温度的匹配还没搞对
+!
+! 下一步最省时间的收口办法（不要继续盲试）:
+!   GUI 里打开 samples\flame_speed 下同名 .ckprj，Run 一次，从 RUN_000001\*.inp 抄关键字，
+!   然后 `ck_run.py --reactor CKReactorFreelyPropagatingFlame --inp <抄来的.inp> --tran ...`。
+!
+FREE
+PRES 1.0
+UINL 50.0
+XSTR 0.0
+XEND 2.0
+NPTS 200
+TEMP 300.0 300.0
+REAC H2 0.3
+REAC O2 0.15
+REAC N2 0.55
+END

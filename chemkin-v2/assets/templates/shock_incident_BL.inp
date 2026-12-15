@@ -1,0 +1,20 @@
+! 入射激波 + 边界层修正（CKReactorIncidentShock，ISKB）—— 2026 R1 实测跑通
+!
+! 实测（h2_gas.asc，VSHK 1.5E5 cm/s，T1 300 K，P1A 1 atm，DIAM 5 cm，VISC 1.0E-4）:
+!   EXITCODE=0
+! ISKB 与 ISHK 的差别只有两点：多做边界层修正，且**必须**给 DIAM 与 VISC。
+! 少给会报: ERROR...DIAMETER .NOT. SPECIFIED / ERROR...VISCOSITY COEFFICIENT NOT SPECIFIED
+!
+! DIAM 单位 cm；VISC 为黏度系数，实测 1.0E-4 可通过，但该值的物理含义（是否为
+! "黏度系数"绝对量还是相对量）未核实，做定量对照前请先用 GUI 同名算例核对一次。
+!
+ISKB
+VSHK 1.5E5
+T1 300.0
+P1A 1.0
+DIAM 5.0
+VISC 1.0E-4
+REAC O2 0.21
+REAC N2 0.79
+TIME 1.0E-3
+END

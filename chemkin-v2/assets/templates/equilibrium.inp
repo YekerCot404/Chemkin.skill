@@ -1,0 +1,10 @@
+! 化学平衡（CKReactorEquilibrium / STANJAN）—— 实测零错误模板
+! 用法: ck_run.py --reactor equilibrium --template 本文件 --asc m_gas.asc --reac "H2=0.3,O2=0.15,N2=0.55" --set TEMP=1500
+! 输出: case.out 里 "Mol Fractions" 两列表（初始态 / 平衡态）
+TP                  ! 等温等压；也可 HP
+TEMP 1500.0         ! K
+PRES 1.0            ! atm
+REAC H2 0.3
+REAC O2 0.15
+REAC N2 0.55
+END

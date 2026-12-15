@@ -1,0 +1,20 @@
+! 闭式均相反应器（CKReactorGenericClosed）—— 2026 R1 实测零错误模板
+! 用法: ck_run.py --reactor closed --template 本文件 --asc m_gas.asc --reac "MD=0.0238,N2=0.7711,O2=0.2051" --set TEMP=1500 --set PRES=30
+! 注意: TIME 单位是**秒**（实测 TIME 2.0E-5 → 2.0e-5 s），不是 0.01 s
+ENRG                ! 解气相能量方程（要温升/点火就必须）
+TRAN                ! 瞬态 DDASPK
+PRES 30.0           ! atm
+QLOS 0.0            ! 壁面热损 cal/s，0=绝热
+TEMP 1500.0         ! 初始温度 K
+REAC MD 0.0238
+REAC N2 0.7711
+REAC O2 0.2051
+IDIDMAX 100000      ! 不加会在刚性处报 too many IDID=-1 tries
+ADAP
+ASTEPS 20
+ATOL 1.0E-14        ! 1E-20 会把步长压到 1e-10 s
+RTOL 1.0E-7
+TIME 2.0E-5         ! 结束时间 /s
+GFAC 1.0
+IEEE_CHECK_USUAL 0
+END

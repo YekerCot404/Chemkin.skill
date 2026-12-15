@@ -1,0 +1,18 @@
+! ZND 爆轰结构（CKReactorIncidentShock，ZNDC）—— 2026 R1 实测跑通
+!
+! 实测（h2_gas.asc，H2 0.3/O2 0.15/N2 0.55，T1 300 K，P1A 1 atm）:
+!   ZNDC 把入射激波速度自动设成 CJ 爆轰速度 1.98542E+05 cm/s
+!   （写的 VSHK 1.5E5 会被覆盖，输出里会打印 "the given shock speed" 作对照）
+!   波后 27.79 atm / 1546 K，并输出 "ZND Induction Length Information"，EXITCODE=0
+!
+! ZNDB 是"ZND + 边界层修正"，同样要 DIAM 与 VISC（缺则报 DIAMETER/VISCOSITY NOT SPECIFIED）。
+!
+ZNDC
+VSHK 1.5E5
+T1 300.0
+P1A 1.0
+REAC H2 0.3
+REAC O2 0.15
+REAC N2 0.55
+TIME 1.0E-3
+END

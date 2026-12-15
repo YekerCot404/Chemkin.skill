@@ -1,0 +1,7 @@
+# 核心脚本（ck_env / ck_prep / ck_run / ck_parse / ck_batch / ck_keywords /
+# ck_fix_mech / ck_dll_strings / tests/selftest）只用 Python 标准库，
+# 不需要安装任何第三方包。
+#
+# 只有出 Excel 与图（ck_report.py）才需要下面两个，可选：
+openpyxl>=3.1
+matplotlib>=3.7

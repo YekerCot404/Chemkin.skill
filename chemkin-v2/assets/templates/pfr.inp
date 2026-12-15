@@ -1,0 +1,13 @@
+! 平推流 PFR（CKReactorPlugFlow）—— 2026 R1 实测零错误模板
+! 说明: PFR 与 PSR 共用同一套关键字方言（同一 AURORA 内核），实测本模板直接通过。
+! 用法: ck_run.py --reactor pfr --template 本文件 --asc m_gas.asc --reac "H2=0.3,O2=0.15,N2=0.55" --set TAU=0.01
+PRES 1.0
+VOL 1.0
+TINLET 1000.0
+TAU 0.01
+ADIABATIC
+TEMP 1000.0
+REAC H2 0.3
+REAC O2 0.15
+REAC N2 0.55
+END
